@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ANAYA Dealer Portal | Authentication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#8cc2fe",
+                        "secondary": "#236297",
+                        "surface": "#f8f9fa",
+                        "primary-fixed": "#d3e4ff",
+                        "on-tertiary-container": "#8d96a0",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary-fixed-dim": "#afc8ee",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#001d35",
+                        "surface-dim": "#d9dadb",
+                        "tertiary-fixed-dim": "#bec7d1",
+                        "tertiary": "#111a21",
+                        "on-tertiary-fixed-variant": "#3f4850",
+                        "inverse-primary": "#afc8ee",
+                        "error": "#ba1a1a",
+                        "surface-container": "#edeeef",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1d",
+                        "secondary-fixed-dim": "#9ccaff",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed": "#dae3ed",
+                        "outline-variant": "#c4c6ce",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-high": "#e7e8e9",
+                        "on-surface-variant": "#43474d",
+                        "on-surface": "#191c1d",
+                        "surface-variant": "#e1e3e4",
+                        "outline": "#74777e",
+                        "surface-bright": "#f8f9fa",
+                        "on-primary-fixed": "#001c38",
+                        "primary": "#001a34",
+                        "on-secondary-fixed-variant": "#00497b",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#476080",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#7e97ba",
+                        "on-secondary-container": "#015084",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#142f4d",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed-variant": "#2f4867",
+                        "tertiary-container": "#262f36",
+                        "on-tertiary-fixed": "#141d24",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d0e4ff",
+                        "inverse-surface": "#2e3132"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .architectural-gradient {
+            background: linear-gradient(135deg, #001a34 0%, #142f4d 100%);
+        }
+        .glass-panel {
+            background: rgba(248, 249, 250, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        /* Custom scrollbar for small form areas */
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e1e3e4; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen selection:bg-secondary-fixed">
+<main class="flex min-h-screen flex-col md:flex-row">
+<!-- Left Section: Brand/Info (Hidden on small mobile if needed, but stacked per instruction) -->
+<section class="md:w-1/2 lg:w-3/5 architectural-gradient relative overflow-hidden flex flex-col justify-between p-8 md:p-16">
+<!-- Decorative background elements -->
+<div class="absolute top-0 right-0 w-full h-full opacity-10 pointer-events-none">
+<div class="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[1px] border-white/20"></div>
+<div class="absolute top-1/2 -left-24 w-64 h-64 rounded-full border-[1px] border-white/10"></div>
+</div>
+<!-- Top Brand Logo -->
+<div class="relative z-10">
+<span class="text-white text-3xl font-black tracking-tighter uppercase">ANAYA</span>
+<div class="h-1 w-12 bg-secondary-container mt-1"></div>
+</div>
+<!-- Central Editorial Content -->
+<div class="relative z-10 max-w-xl">
+<h1 class="text-white text-5xl md:text-7xl font-bold tracking-tight leading-[0.9] mb-8">
+                    Elevating <br/><span class="text-secondary-container">Operations.</span>
+</h1>
+<p class="text-primary-fixed text-lg leading-relaxed font-light mb-12">
+                    Welcome to the ANAYA WAMS Dealer Portal. A sophisticated environment designed for architectural precision in inventory management and dealer fulfillment.
+                </p>
+<!-- KPI Tiles - Editorial Style -->
+<div class="grid grid-cols-2 gap-8 mt-12 border-t border-white/10 pt-12">
+<div>
+<div class="text-primary-fixed text-3xl font-bold">12.4k</div>
+<div class="text-on-primary-container text-[10px] tracking-widest uppercase font-semibold mt-1">Global Shipments</div>
+</div>
+<div>
+<div class="text-primary-fixed text-3xl font-bold">99.9%</div>
+<div class="text-on-primary-container text-[10px] tracking-widest uppercase font-semibold mt-1">System Uptime</div>
+</div>
+</div>
+</div>
+<!-- Bottom Note -->
+<div class="relative z-10 text-primary-fixed/40 text-[10px] tracking-[0.2em] uppercase font-medium">
+                © 2024 ANAYA WAMS Technology Group
+            </div>
+</section>
+<!-- Right Section: Auth Card -->
+<section class="md:w-1/2 lg:w-2/5 bg-surface flex items-center justify-center p-6 md:p-12 lg:p-20 relative">
+<div class="w-full max-w-md">
+<!-- Header Content -->
+<div class="mb-10">
+<h2 class="text-on-surface text-3xl font-bold tracking-tight mb-2">Welcome Back</h2>
+<p class="text-on-surface-variant text-sm">Please enter your credentials to access the portal.</p>
+</div>
+<!-- Auth Container: Surface Container Low for "Natural Lift" -->
+<div class="bg-surface-container-low p-1 rounded-xl">
+<!-- Tabs for Login/Signup -->
+<div class="flex p-1 gap-1">
+<button class="flex-1 py-2 text-xs font-bold uppercase tracking-wider bg-surface-container-lowest text-on-surface rounded-lg shadow-sm transition-all duration-200" id="mode-login">
+                            Login
+                        </button>
+<button class="flex-1 py-2 text-xs font-bold uppercase tracking-wider text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200" id="mode-signup">
+                            Signup
+                        </button>
+</div>
+<!-- Main Form Canvas: Surface Container Lowest -->
+<div class="bg-surface-container-lowest rounded-xl p-8 mt-1 shadow-[0px_12px_32px_rgba(25,28,29,0.04)]">
+<!-- Role Selector -->
+<div class="mb-8">
+<label class="block text-[10px] font-bold tracking-[0.1em] text-on-surface-variant uppercase mb-4">Account Type</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-lg border border-secondary text-secondary bg-secondary-fixed/20 font-semibold text-sm transition-all" id="role-admin">
+<span class="material-symbols-outlined text-sm">admin_panel_settings</span>
+                                    Admin
+                                </button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 rounded-lg border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high font-semibold text-sm transition-all" id="role-dealer">
+<span class="material-symbols-outlined text-sm">storefront</span>
+                                    Dealer
+                                </button>
+</div>
+</div>
+<!-- Login Form Fields (Visible by default) -->
+<form class="space-y-6" id="auth-form">
+<!-- Dynamic Inputs Container -->
+<div class="space-y-4 max-h-[409px] overflow-y-auto pr-2 custom-scrollbar" id="dynamic-inputs">
+<!-- Default Admin Login Fields -->
+<div class="space-y-4">
+<div class="space-y-1.5">
+<label class="block text-[10px] font-bold tracking-widest text-on-surface-variant uppercase" for="id-field">Email Address</label>
+<input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-secondary/20 transition-all placeholder:text-outline" id="id-field" placeholder="admin@anaya.com" type="email"/>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center">
+<label class="block text-[10px] font-bold tracking-widest text-on-surface-variant uppercase" for="password">Password</label>
+<a class="text-[10px] text-secondary font-bold hover:underline" href="#">Forgot?</a>
+</div>
+<input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-secondary/20 transition-all placeholder:text-outline" id="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+</div>
+<!-- Feedback Area -->
+<div class="hidden rounded-lg p-3 text-xs font-medium" id="form-feedback"></div>
+<!-- Submit Action -->
+<button class="w-full architectural-gradient text-white font-bold py-4 rounded-lg text-sm tracking-wide shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2" id="submit-btn" type="submit">
+<span id="btn-text">Authenticate Portal</span>
+<span class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" id="loading-spinner"></span>
+</button>
+</form>
+<div class="mt-8 flex items-center gap-4">
+<div class="h-px flex-1 bg-outline-variant/15"></div>
+<span class="text-[10px] text-outline-variant uppercase font-bold tracking-widest">System Access</span>
+<div class="h-px flex-1 bg-outline-variant/15"></div>
+</div>
+<!-- Footer Links -->
+<div class="mt-6 flex justify-center gap-6">
+<a class="text-[10px] text-on-surface-variant font-medium hover:text-secondary flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[14px]">support_agent</span> Contact Support
+                            </a>
+<a class="text-[10px] text-on-surface-variant font-medium hover:text-secondary flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[14px]">help</span> Help Center
+                            </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Absolute Positioning for Mobile Brand Header if needed -->
+<div class="absolute top-8 left-8 md:hidden">
+<span class="text-primary text-xl font-black tracking-tighter uppercase">ANAYA</span>
+</div>
+</section>
+</main>
+<!-- Footer Segment -->
+<footer class="bg-surface border-t border-slate-200/15 flex flex-col md:flex-row justify-between items-center px-12 py-8 w-full gap-4">
+<div class="text-sm font-black text-slate-900 uppercase tracking-tighter">ANAYA WAMS</div>
+<div class="flex gap-8">
+<a class="text-xs font-['Inter'] tracking-widest uppercase text-slate-500 hover:text-blue-600 transition-all" href="#">Privacy Policy</a>
+<a class="text-xs font-['Inter'] tracking-widest uppercase text-slate-500 hover:text-blue-600 transition-all" href="#">Terms of Service</a>
+<a class="text-xs font-['Inter'] tracking-widest uppercase text-slate-500 hover:text-blue-600 transition-all" href="#">Security</a>
+</div>
+<div class="text-xs font-['Inter'] tracking-widest uppercase text-slate-500">© 2024 ANAYA WAMS Dealer Portal. All rights reserved.</div>
+</footer>
+<!-- Logic Mocking (State Management Simulation) -->
+<script>
+        const state = {
+            role: 'Admin', // Admin or Dealer
+            mode: 'Login', // Login or Signup
+            loading: false
+        };
+
+        const elements = {
+            modeLogin: document.getElementById('mode-login'),
+            modeSignup: document.getElementById('mode-signup'),
+            roleAdmin: document.getElementById('role-admin'),
+            roleDealer: document.getElementById('role-dealer'),
+            dynamicInputs: document.getElementById('dynamic-inputs'),
+            submitBtn: document.getElementById('submit-btn'),
+            btnText: document.getElementById('btn-text'),
+            loadingSpinner: document.getElementById('loading-spinner'),
+            feedback: document.getElementById('form-feedback'),
+            authForm: document.getElementById('auth-form')
+        };
+
+        const updateUI = () => {
+            // Update Mode Tabs
+            if (state.mode === 'Login') {
+                elements.modeLogin.className = "flex-1 py-2 text-xs font-bold uppercase tracking-wider bg-surface-container-lowest text-on-surface rounded-lg shadow-sm transition-all duration-200";
+                elements.modeSignup.className = "flex-1 py-2 text-xs font-bold uppercase tracking-wider text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200";
+                elements.btnText.innerText = `Sign In as ${state.role}`;
+            } else {
+                elements.modeSignup.className = "flex-1 py-2 text-xs font-bold uppercase tracking-wider bg-surface-container-lowest text-on-surface rounded-lg shadow-sm transition-all duration-200";
+                elements.modeLogin.className = "flex-1 py-2 text-xs font-bold uppercase tracking-wider text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all duration-200";
+                elements.btnText.innerText = `Create ${state.role} Account`;
+            }
+
+            // Update Role Buttons
+            const activeRoleClass = "flex items-center justify-center gap-2 py-3 px-4 rounded-lg border border-secondary text-secondary bg-secondary-fixed/20 font-semibold text-sm transition-all";
+            const inactiveRoleClass = "flex items-center justify-center gap-2 py-3 px-4 rounded-lg border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high font-semibold text-sm transition-all";
+            
+            elements.roleAdmin.className = state.role === 'Admin' ? activeRoleClass : inactiveRoleClass;
+            elements.roleDealer.className = state.role === 'Dealer' ? activeRoleClass : inactiveRoleClass;
+
+            // Render Inputs based on state
+            renderInputs();
+        };
+
+        const renderInputs = () => {
+            let html = '';
+            const inputClass = "w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-secondary/20 transition-all placeholder:text-outline";
+            const labelClass = "block text-[10px] font-bold tracking-widest text-on-surface-variant uppercase mb-1.5";
+
+            if (state.mode === 'Login') {
+                if (state.role === 'Admin') {
+                    html = `
+                        <div class="space-y-1.5">
+                            <label class="${labelClass}">Email Address</label>
+                            <input type="email" placeholder="admin@anaya.com" class="${inputClass}" required>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="${labelClass}">Password</label>
+                            <input type="password" placeholder="••••••••" class="${inputClass}" required>
+                        </div>
+                    `;
+                } else {
+                    html = `
+                        <div class="space-y-1.5">
+                            <label class="${labelClass}">Dealer Code or Email</label>
+                            <input type="text" placeholder="DLR-XXXXX or email@domain.com" class="${inputClass}" required>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="${labelClass}">Password</label>
+                            <input type="password" placeholder="••••••••" class="${inputClass}" required>
+                        </div>
+                    `;
+                }
+            } else {
+                // SIGNUP MODE
+                if (state.role === 'Admin') {
+                    html = `
+                        <div class="space-y-1.5">
+                            <label class="${labelClass}">Full Name</label>
+                            <input type="text" placeholder="John Doe" class="${inputClass}" required>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="${labelClass}">Email Address</label>
+                            <input type="email" placeholder="john@anaya.com" class="${inputClass}" required>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="${labelClass}">Password</label>
+                            <input type="password" placeholder="••••••••" class="${inputClass}" required>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="${labelClass}">Phone Number (Optional)</label>
+                            <input type="tel" placeholder="+1 234 567 890" class="${inputClass}">
+                        </div>
+                    `;
+                } else {
+                    html = `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="${labelClass}">Dealer Name</label>
+                                <input type="text" placeholder="Lux Motors" class="${inputClass}" required>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="${labelClass}">Dealer Code</label>
+                                <input type="text" placeholder="DLR-9982" class="${inputClass}" required>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="${labelClass}">Email (Optional)</label>
+                            <input type="email" placeholder="contact@dealer.com" class="${inputClass}">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="${labelClass}">Password</label>
+                            <input type="password" placeholder="••••••••" class="${inputClass}" required>
+                        </div>
+                        <div class="space-y-1.5 border-t border-outline-variant/15 pt-4 mt-2">
+                            <label class="${labelClass}">Address Line 1</label>
+                            <input type="text" placeholder="123 Business Way" class="${inputClass}" required>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="${labelClass}">City</label>
+                                <input type="text" placeholder="New York" class="${inputClass}" required>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="${labelClass}">State</label>
+                                <input type="text" placeholder="NY" class="${inputClass}" required>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="${labelClass}">Pincode</label>
+                                <input type="text" placeholder="10001" class="${inputClass}" required>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="${labelClass}">Country</label>
+                                <input type="text" placeholder="USA" class="${inputClass}" required>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            elements.dynamicInputs.innerHTML = html;
+        };
+
+        // Event Listeners
+        elements.modeLogin.addEventListener('click', () => { state.mode = 'Login'; updateUI(); });
+        elements.modeSignup.addEventListener('click', () => { state.mode = 'Signup'; updateUI(); });
+        elements.roleAdmin.addEventListener('click', () => { state.role = 'Admin'; updateUI(); });
+        elements.roleDealer.addEventListener('click', () => { state.role = 'Dealer'; updateUI(); });
+
+        elements.authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.loading = true;
+            
+            // UI State change
+            elements.btnText.classList.add('hidden');
+            elements.loadingSpinner.classList.remove('hidden');
+            elements.feedback.classList.add('hidden');
+            elements.submitBtn.disabled = true;
+
+            // Mocking API call
+            setTimeout(() => {
+                state.loading = false;
+                elements.btnText.classList.remove('hidden');
+                elements.loadingSpinner.classList.add('hidden');
+                elements.submitBtn.disabled = false;
+
+                // Success Simulation
+                elements.feedback.innerText = `${state.mode} successful. Redirecting to ${state.role} dashboard...`;
+                elements.feedback.className = "rounded-lg p-3 text-xs font-medium bg-green-50 text-green-700 block mb-4";
+                
+                // Final Redirect Logic
+                setTimeout(() => {
+                    const path = state.role === 'Admin' ? '/admin/orders' : '/dealer/orders';
+                    console.log(`Redirecting to: ${path}`);
+                    // window.location.href = path; // Uncomment in production
+                }, 1500);
+
+            }, 2000);
+        });
+
+        // Init
+        updateUI();
+
+    </script>
+</body></html>

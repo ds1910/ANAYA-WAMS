@@ -1,0 +1,133 @@
+ROLE
+You are a frontend UI generator.
+
+PROJECT
+Brand name: ANAYA
+System: WAMS
+
+GOAL
+Generate one responsive Authentication page for both Admin and Dealer roles.
+The page must support both Login and Signup with role-based dynamic fields.
+
+CURRENT FRONTEND STACK (MANDATORY)
+- React 19 + Vite (no external UI libraries required)
+- Existing app uses simple pathname-based navigation in App.jsx (no react-router currently)
+- Keep component structure modular and easy to plug in
+
+BACKEND AUTH API CONTRACT (MANDATORY)
+Base API path: /api/auth
+
+Endpoints:
+1) POST /api/auth/signup
+2) POST /api/auth/login
+3) POST /api/auth/logout
+4) GET /api/auth/me
+
+Payload requirements (must match exactly):
+
+A) Admin Signup
+- role: "admin" (required)
+- fullName (required)
+- email (required)
+- password (required)
+- phone (optional)
+
+B) Dealer Signup
+- role: "dealer" (required)
+- name (required)
+- dealerCode (required)
+- password (required)
+- email (optional)
+- phone (optional)
+- address (optional object):
+  - line1
+  - city
+  - state
+  - pincode
+  - country
+
+C) Admin Login
+- role: "admin" (required)
+- email (required)
+- password (required)
+
+D) Dealer Login
+- role: "dealer" (required)
+- password (required)
+- at least one of: email OR dealerCode
+
+IMPORTANT AUTH BEHAVIOR
+- Backend sets JWT in HTTP-only cookie named token.
+- Frontend must send requests with credentials: "include".
+- Do not store auth token in localStorage or sessionStorage.
+- Use /api/auth/me to restore user session on page load.
+
+PAGE UX REQUIREMENTS
+Single page auth experience:
+- Role toggle: Admin | Dealer
+- Mode toggle: Login | Signup
+- Dynamic form fields based on selected role + mode
+- Inline validation + server error feedback
+- Loading state on submit
+- Success state message after signup/login
+
+Suggested section layout:
+1) Left brand/info panel (desktop) and compact top brand section (mobile)
+2) Right auth card with:
+   - role switch
+   - login/signup tabs
+   - dynamic form
+   - primary submit button
+   - helper text
+
+FIELD RULES FOR UI VALIDATION
+- Required fields cannot be empty.
+- Email must be valid format where used.
+- Password min length: 8 characters.
+- Dealer login must require at least one of email or dealerCode.
+- Dealer code should be trimmed and sent in uppercase.
+- Optional phone should allow only digits, +, space, and hyphen.
+
+API INTEGRATION RULES
+- Use fetch with:
+  - method POST for login/signup/logout
+  - method GET for me
+  - headers: Content-Type: application/json (for POST)
+  - credentials: "include"
+- Parse backend response shape:
+  - success (boolean)
+  - message (string)
+  - data (user object)
+- On success:
+  - If role is admin, navigate to /admin/orders
+  - If role is dealer, navigate to /dealer/orders
+
+ERROR HANDLING
+- Show backend message from failed responses.
+- Map known backend validation messages clearly:
+  - "Invalid role. Use role as 'admin' or 'dealer'"
+  - "password is required"
+  - "email is required for admin login"
+  - "email or dealerCode is required for dealer login"
+  - "fullName, email and password are required for admin signup"
+  - "name, dealerCode and password are required for dealer signup"
+  - "Invalid credentials"
+  - "Account is inactive"
+
+ACCESSIBILITY + RESPONSIVENESS
+- Proper label/input associations
+- Keyboard-friendly toggle controls
+- ARIA-friendly error messages
+- Desktop and mobile friendly layout
+
+DELIVERABLE EXPECTATION
+Return implementation-ready frontend output for this auth feature, including:
+- Auth page component and CSS
+- Small reusable auth form subcomponents (if needed)
+- API helper/service file for auth calls
+- Clear integration notes for App.jsx route wiring
+
+CONSTRAINTS
+- Build only auth UI + auth integration utilities.
+- Do not generate admin order page, dealer order page, or inventory page here.
+- Keep implementation practical for the current WAMS frontend structure.

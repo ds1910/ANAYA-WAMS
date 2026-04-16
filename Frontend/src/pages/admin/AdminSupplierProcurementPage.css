@@ -1,0 +1,397 @@
+.admin-proc-page {
+  --primary: #001a34;
+  --primary-container: #142f4d;
+  --secondary: #236297;
+  --surface: #f8f9fa;
+  --surface-low: #f3f4f5;
+  --surface-high: #e7e8e9;
+  --surface-lowest: #ffffff;
+  --on-surface: #191c1d;
+  --on-surface-variant: #43474d;
+  --outline: #74777e;
+  --outline-variant: #c4c6ce;
+
+  min-height: 100vh;
+  color: var(--on-surface);
+  font-family: Inter, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 2% 2%, rgba(208, 228, 255, 0.6) 0, transparent 30%),
+    radial-gradient(circle at 96% 0%, rgba(20, 47, 77, 0.12) 0, transparent 26%),
+    linear-gradient(180deg, #f8f9fa 0%, #f2f4f8 55%, #eef2f7 100%);
+}
+
+.admin-proc-page * {
+  box-sizing: border-box;
+}
+
+.admin-proc-topbar {
+  width: min(1240px, 96vw);
+  margin: 0 auto;
+  padding: 1rem 1rem 0.8rem;
+}
+
+.admin-proc-topbar-left {
+  border: 1px solid rgba(196, 198, 206, 0.38);
+  border-radius: 0.92rem;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 14px 24px rgba(20, 47, 77, 0.09);
+  padding: 0.88rem 1rem;
+}
+
+.admin-proc-kicker {
+  margin: 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  font-weight: 800;
+}
+
+.admin-proc-topbar h1 {
+  margin: 0.32rem 0 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.72rem);
+  color: var(--primary);
+  letter-spacing: -0.01em;
+}
+
+.admin-proc-nav {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.admin-proc-nav-btn {
+  border: 1px solid rgba(35, 98, 151, 0.28);
+  border-radius: 999px;
+  padding: 0.42rem 0.74rem;
+  background: rgba(208, 228, 255, 0.5);
+  color: #00497b;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.66rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.admin-proc-nav-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(20, 47, 77, 0.14);
+}
+
+.admin-proc-nav-btn.active {
+  border-color: var(--primary-container);
+  background: linear-gradient(140deg, var(--primary), var(--primary-container));
+  color: #ffffff;
+}
+
+.admin-proc-main {
+  width: min(1240px, 96vw);
+  margin: 0 auto;
+  padding: 0 1rem 1.5rem;
+}
+
+.admin-proc-feedback {
+  margin: 0 0 0.82rem;
+  border-radius: 0.72rem;
+  padding: 0.62rem 0.76rem;
+  font-size: 0.8rem;
+  border: 1px solid transparent;
+}
+
+.admin-proc-feedback-muted {
+  border-color: rgba(196, 198, 206, 0.74);
+  background: rgba(237, 238, 239, 0.92);
+  color: var(--on-surface-variant);
+}
+
+.admin-proc-feedback-success {
+  border-color: rgba(31, 106, 76, 0.28);
+  background: rgba(212, 243, 228, 0.88);
+  color: #1f6a4c;
+}
+
+.admin-proc-feedback-error {
+  border-color: rgba(186, 26, 26, 0.28);
+  background: rgba(255, 218, 214, 0.88);
+  color: #93000a;
+}
+
+.admin-proc-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.94rem;
+}
+
+.admin-proc-column {
+  display: grid;
+  gap: 0.94rem;
+  align-content: start;
+}
+
+.admin-proc-panel {
+  border: 1px solid rgba(196, 198, 206, 0.42);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 24px rgba(20, 47, 77, 0.09);
+  overflow: hidden;
+}
+
+.admin-proc-panel-head {
+  padding: 0.82rem 0.9rem;
+  border-bottom: 1px solid rgba(196, 198, 206, 0.36);
+  background: linear-gradient(130deg, rgba(243, 244, 245, 0.94), rgba(231, 232, 233, 0.9));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.52rem;
+}
+
+.admin-proc-panel-head h2 {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--primary-container);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.admin-proc-panel-head span {
+  color: var(--on-surface-variant);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.admin-proc-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.admin-proc-chip {
+  border: 1px solid rgba(35, 98, 151, 0.28);
+  background: rgba(208, 228, 255, 0.48);
+  color: #00497b;
+  border-radius: 999px;
+  padding: 0.32rem 0.62rem;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.admin-proc-chip:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+}
+
+.admin-proc-chip.active {
+  border-color: var(--primary-container);
+  background: linear-gradient(140deg, var(--primary), var(--primary-container));
+  color: #ffffff;
+}
+
+.admin-proc-form {
+  padding: 0.84rem 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.58rem;
+}
+
+.admin-proc-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.admin-proc-form select,
+.admin-proc-form input,
+.admin-proc-form textarea,
+.admin-proc-remark-field textarea {
+  border: 1px solid rgba(196, 198, 206, 0.82);
+  border-radius: 0.56rem;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--on-surface);
+  padding: 0.5rem 0.56rem;
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.admin-proc-form select:focus,
+.admin-proc-form input:focus,
+.admin-proc-form textarea:focus,
+.admin-proc-remark-field textarea:focus {
+  border-color: rgba(35, 98, 151, 0.6);
+  box-shadow: 0 0 0 3px rgba(35, 98, 151, 0.14);
+}
+
+.admin-proc-form textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.admin-proc-full-width {
+  grid-column: 1 / -1;
+}
+
+.admin-proc-actions {
+  display: flex;
+  gap: 0.46rem;
+  flex-wrap: wrap;
+}
+
+.admin-proc-actions button {
+  border: 0;
+  border-radius: 0.58rem;
+  background: linear-gradient(140deg, var(--primary), var(--primary-container));
+  color: #ffffff;
+  padding: 0.46rem 0.78rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+  box-shadow: 0 10px 16px rgba(20, 47, 77, 0.2);
+}
+
+.admin-proc-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.admin-proc-actions button:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.admin-proc-list {
+  padding: 0.82rem 0.9rem;
+  display: grid;
+  gap: 0.58rem;
+}
+
+.admin-proc-note {
+  margin: 0;
+  border: 1px dashed rgba(116, 119, 126, 0.5);
+  border-radius: 0.68rem;
+  padding: 0.74rem;
+  text-align: center;
+  color: var(--on-surface-variant);
+  background: rgba(237, 238, 239, 0.84);
+}
+
+.admin-proc-list-item {
+  border: 1px solid rgba(196, 198, 206, 0.44);
+  border-radius: 0.74rem;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 0.66rem;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.admin-proc-list-item:hover {
+  transform: translateY(-1px);
+  border-color: rgba(35, 98, 151, 0.34);
+  box-shadow: 0 12px 18px rgba(20, 47, 77, 0.12);
+}
+
+.admin-proc-list-item p {
+  margin: 0.26rem 0 0;
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+}
+
+.admin-proc-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.44rem;
+}
+
+.admin-proc-list-head h3 {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--primary);
+}
+
+.admin-proc-status {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 0.2rem 0.52rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.admin-proc-status-open {
+  background: rgba(208, 228, 255, 0.85);
+  color: #015084;
+}
+
+.admin-proc-status-submitted {
+  background: rgba(255, 242, 200, 0.94);
+  color: #6b5110;
+}
+
+.admin-proc-status-approved {
+  background: rgba(210, 243, 228, 0.92);
+  color: #1f6a4c;
+}
+
+.admin-proc-status-rejected {
+  background: rgba(255, 218, 214, 0.92);
+  color: #93000a;
+}
+
+.admin-proc-status-neutral {
+  background: rgba(225, 227, 228, 0.9);
+  color: var(--on-surface-variant);
+}
+
+.admin-proc-remark-field {
+  margin-top: 0.48rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.admin-proc-remark-field textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+
+.admin-proc-approve-btn {
+  background: linear-gradient(140deg, #11452f, #1f6a4c) !important;
+}
+
+.admin-proc-reject-btn {
+  background: linear-gradient(140deg, #821a1a, #a43a3a) !important;
+}
+
+@media (max-width: 980px) {
+  .admin-proc-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-proc-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-proc-topbar,
+  .admin-proc-main {
+    width: min(1240px, 98vw);
+    padding-left: 0.66rem;
+    padding-right: 0.66rem;
+  }
+}

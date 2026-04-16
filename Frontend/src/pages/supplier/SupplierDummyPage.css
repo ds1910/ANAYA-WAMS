@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+.supplier-dummy-page {
+  min-height: 100vh;
+  font-family: Inter, 'Segoe UI', sans-serif;
+  color: #1a232c;
+  background:
+    radial-gradient(circle at 10% 8%, rgba(153, 198, 255, 0.26), transparent 32%),
+    radial-gradient(circle at 92% 6%, rgba(22, 52, 87, 0.14), transparent 28%),
+    linear-gradient(180deg, #f7fafc 0%, #ebf1f8 100%);
+}
+
+.supplier-dummy-main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 1.1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.supplier-dummy-hero,
+.supplier-profile-card {
+  border: 1px solid rgba(183, 194, 208, 0.46);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 26px rgba(28, 44, 64, 0.08);
+}
+
+.supplier-dummy-hero {
+  padding: 1.2rem;
+}
+
+.supplier-kicker {
+  margin: 0;
+  color: #1f4b7f;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.supplier-dummy-hero h1 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.8rem, 4.8vw, 2.7rem);
+  letter-spacing: -0.02em;
+  color: #102a45;
+}
+
+.supplier-dummy-hero p {
+  margin: 0.86rem 0 0;
+  color: #3a4f65;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.supplier-logout-btn {
+  margin-top: 1.1rem;
+  border: 0;
+  border-radius: 0.66rem;
+  background: linear-gradient(135deg, #11355d, #2f648e);
+  color: #ffffff;
+  padding: 0.64rem 0.92rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.supplier-logout-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.supplier-profile-card {
+  padding: 1rem;
+}
+
+.supplier-profile-card h2 {
+  margin: 0;
+  color: #24364a;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 0.68rem;
+}
+
+.supplier-profile-card dl {
+  margin: 0.8rem 0 0;
+  display: grid;
+  gap: 0.56rem;
+}
+
+.supplier-profile-card dl div {
+  border: 1px solid rgba(204, 214, 225, 0.84);
+  border-radius: 0.6rem;
+  padding: 0.58rem;
+  background: #f8fbff;
+}
+
+.supplier-profile-card dt {
+  margin: 0;
+  color: #567089;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.54rem;
+  font-weight: 800;
+}
+
+.supplier-profile-card dd {
+  margin: 0.24rem 0 0;
+  color: #1f3145;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+@media (max-width: 840px) {
+  .supplier-dummy-main {
+    grid-template-columns: 1fr;
+  }
+}

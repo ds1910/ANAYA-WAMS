@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ANAYA WAMS | Order Review Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#476080",
+                      "surface-container-low": "#f3f4f5",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f8f9fa",
+                      "secondary": "#236297",
+                      "on-secondary-fixed": "#001d35",
+                      "surface-variant": "#e1e3e4",
+                      "on-tertiary-container": "#8d96a0",
+                      "surface-container-highest": "#e1e3e4",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#d9dadb",
+                      "on-surface": "#191c1d",
+                      "error-container": "#ffdad6",
+                      "background": "#f8f9fa",
+                      "secondary-fixed-dim": "#9ccaff",
+                      "on-primary-fixed-variant": "#2f4867",
+                      "on-tertiary-fixed-variant": "#3f4850",
+                      "tertiary": "#111a21",
+                      "outline-variant": "#c4c6ce",
+                      "on-primary-fixed": "#001c38",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#7e97ba",
+                      "primary": "#001a34",
+                      "inverse-surface": "#2e3132",
+                      "surface-container": "#edeeef",
+                      "tertiary-fixed-dim": "#bec7d1",
+                      "primary-container": "#142f4d",
+                      "tertiary-fixed": "#dae3ed",
+                      "tertiary-container": "#262f36",
+                      "inverse-primary": "#afc8ee",
+                      "inverse-on-surface": "#f0f1f2",
+                      "surface": "#f8f9fa",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed-dim": "#afc8ee",
+                      "on-secondary-container": "#015084",
+                      "on-background": "#191c1d",
+                      "on-tertiary-fixed": "#141d24",
+                      "on-secondary-fixed-variant": "#00497b",
+                      "primary-fixed": "#d3e4ff",
+                      "on-surface-variant": "#43474d",
+                      "secondary-fixed": "#d0e4ff",
+                      "surface-container-high": "#e7e8e9",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#8cc2fe",
+                      "outline": "#74777e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Inter"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Anchor -->
+<header class="bg-[#f8f9fa] dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/15 dark:border-slate-800/15 shadow-sm dark:shadow-none docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-8 py-4">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-bold tracking-tighter bg-gradient-to-br from-[#001a34] to-[#142f4d] bg-clip-text text-transparent">ANAYA WAMS</h1>
+<nav class="hidden md:flex gap-6">
+<a class="text-[#43474d] dark:text-slate-400 hover:text-[#001a34] font-['Inter'] tracking-tight text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-[#001a34] dark:text-blue-400 border-b-2 border-[#001a34] dark:border-blue-400 pb-1 font-['Inter'] tracking-tight text-sm font-medium" href="#">Orders</a>
+<a class="text-[#43474d] dark:text-slate-400 hover:text-[#001a34] font-['Inter'] tracking-tight text-sm font-medium transition-colors" href="#">Inventory</a>
+<a class="text-[#43474d] dark:text-slate-400 hover:text-[#001a34] font-['Inter'] tracking-tight text-sm font-medium transition-colors" href="#">Reports</a>
+<a class="text-[#43474d] dark:text-slate-400 hover:text-[#001a34] font-['Inter'] tracking-tight text-sm font-medium transition-colors" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/15">
+<img alt="Admin Profile" data-alt="professional portrait of a senior executive in a dark navy suit with clean minimal background lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWaiHaQJZwx9k6hkEoqTNdBpaXjv9FD7KXDFso63-ZpnzNyXXbXmY03AXb2-viB_WDpWLh2x0tdNGPVJZbPfEV2BhMoXraqj_9SLvb9fNUqJ_ScqVxqCVNdc_ijaeLtF0jtftmQZLep31qeWkVa8oMbo-xhgdJWffrEEQR0grBQDgaFMxpW_Aw5GTIVWsOe1LUz1Uln9aaolrAyJqDrAkWpK0VNzxXfGTdi9ewONgDF9bw0fo3yL38mCsJEthxQw-FJzWu7ydCWtE"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- Side Navigation Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 pt-20 bg-[#f3f4f5] dark:bg-slate-900 border-r border-slate-200/10 flex flex-col gap-y-2 p-4 z-40">
+<div class="px-2 mb-6">
+<h2 class="text-lg font-black text-[#001a34] mb-1 uppercase tracking-tighter">Order Management</h2>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Dealer Portal Admin</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-[#43474d] hover:translate-x-1 transition-transform duration-300 font-['Inter'] text-xs uppercase tracking-widest font-semibold" href="#">
+<span class="material-symbols-outlined">pending_actions</span>
+                    Pending Review
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-800 text-[#001a34] dark:text-blue-400 rounded-lg shadow-sm font-['Inter'] text-xs uppercase tracking-widest font-semibold" href="#">
+<span class="material-symbols-outlined">sync</span>
+                    In Progress
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#43474d] hover:translate-x-1 transition-transform duration-300 font-['Inter'] text-xs uppercase tracking-widest font-semibold" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                    Feasibility Check
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#43474d] hover:translate-x-1 transition-transform duration-300 font-['Inter'] text-xs uppercase tracking-widest font-semibold" href="#">
+<span class="material-symbols-outlined">verified</span>
+                    Approved
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#43474d] hover:translate-x-1 transition-transform duration-300 font-['Inter'] text-xs uppercase tracking-widest font-semibold" href="#">
+<span class="material-symbols-outlined">archive</span>
+                    Archive
+                </a>
+</nav>
+<div class="mt-auto p-2">
+<button class="w-full py-3 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-lg text-xs font-bold uppercase tracking-widest shadow-lg shadow-primary/10">
+                    Create New Order
+                </button>
+</div>
+</aside>
+<!-- Main Workspace Canvas -->
+<main class="ml-64 flex-1 flex h-screen overflow-hidden">
+<!-- Left Panel: Order Inbox (Asymmetric Layout) -->
+<section class="w-[400px] bg-surface-container-low flex flex-col border-r border-outline-variant/10">
+<div class="p-6 space-y-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-lg pl-10 text-sm py-3 focus:ring-1 focus:ring-secondary/30 transition-all placeholder:text-on-surface-variant/50" placeholder="Search Reference, Dealer..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary text-on-primary text-[10px] font-bold uppercase tracking-widest rounded-full">All</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-primary-fixed transition-colors cursor-pointer">Pending</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-primary-fixed transition-colors cursor-pointer">Urgent</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 pb-4 space-y-3">
+<!-- Order Card Active -->
+<div class="p-4 bg-surface-container-lowest rounded-xl shadow-sm border-l-4 border-primary">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold tracking-tighter text-primary">ANAYA-7024181</span>
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed text-[9px] font-black uppercase tracking-tighter rounded">Pending Review</span>
+</div>
+<h4 class="text-sm font-semibold text-on-surface mb-1">Elite Motors Pvt Ltd</h4>
+<div class="flex justify-between items-end">
+<div class="text-[10px] text-on-surface-variant space-y-0.5">
+<p>Oct 12, 2026</p>
+<p>4 Units</p>
+</div>
+<span class="text-sm font-bold text-primary">$214,500.00</span>
+</div>
+</div>
+<!-- Order Card Inactive -->
+<div class="p-4 bg-surface-container-lowest/60 hover:bg-surface-container-lowest transition-all rounded-xl cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold tracking-tighter text-on-surface-variant">ANAYA-7024179</span>
+<span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant text-[9px] font-black uppercase tracking-tighter rounded">In Review</span>
+</div>
+<h4 class="text-sm font-semibold text-on-surface mb-1">Luxury Auto Hub</h4>
+<div class="flex justify-between items-end">
+<div class="text-[10px] text-on-surface-variant space-y-0.5">
+<p>Oct 11, 2026</p>
+<p>2 Units</p>
+</div>
+<span class="text-sm font-bold text-on-surface-variant">$112,000.00</span>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest/60 hover:bg-surface-container-lowest transition-all rounded-xl cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold tracking-tighter text-on-surface-variant">ANAYA-7024175</span>
+<span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant text-[9px] font-black uppercase tracking-tighter rounded">In Review</span>
+</div>
+<h4 class="text-sm font-semibold text-on-surface mb-1">Titanium Wheels Co</h4>
+<div class="flex justify-between items-end">
+<div class="text-[10px] text-on-surface-variant space-y-0.5">
+<p>Oct 10, 2026</p>
+<p>12 Units</p>
+</div>
+<span class="text-sm font-bold text-on-surface-variant">$654,200.00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Workspace: Detailed Review (Glassmorphism & Layering) -->
+<section class="flex-1 overflow-y-auto bg-surface p-8">
+<div class="max-w-5xl mx-auto space-y-8">
+<!-- Header Section -->
+<div class="flex justify-between items-center">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h1 class="text-2xl font-bold tracking-tighter text-on-surface">ANAYA-7024181</h1>
+<span class="material-symbols-outlined text-secondary cursor-pointer">open_in_new</span>
+</div>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest font-medium">Submitted at Oct 12, 2026 14:32 PM</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-widest text-on-surface-variant border border-outline-variant/30 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">print</span>
+                                Export PDF
+                            </button>
+<span class="px-4 py-2 bg-secondary-fixed text-on-secondary-fixed text-xs font-black uppercase tracking-widest rounded-lg">Status: Pending Review</span>
+</div>
+</div>
+<!-- Editorial Grid: Dealer Info & Feasibility -->
+<div class="grid grid-cols-3 gap-6">
+<!-- Dealer Card -->
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-xl shadow-sm space-y-4">
+<p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant border-b border-outline-variant/10 pb-2">Dealer Details</p>
+<div>
+<h3 class="font-bold text-primary">Elite Motors Pvt Ltd</h3>
+<p class="text-xs text-on-surface-variant">Code: EM-PN-8821</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold">SJ</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Sarah Jenkins</p>
+<p class="text-[10px] text-on-surface-variant">Regional Procurement Lead</p>
+</div>
+</div>
+</div>
+<!-- Feasibility Report Card -->
+<div class="col-span-2 bg-primary-container p-6 rounded-xl shadow-lg text-on-primary-container relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<p class="text-[10px] font-black uppercase tracking-widest text-on-primary-container/60 border-b border-on-primary-container/10 pb-2 mb-4">Feasibility Intelligence Report</p>
+<div class="grid grid-cols-3 gap-y-4">
+<div>
+<p class="text-[9px] uppercase tracking-widest font-bold opacity-60">Status</p>
+<p class="text-sm font-bold text-white">Partially Feasible</p>
+</div>
+<div>
+<p class="text-[9px] uppercase tracking-widest font-bold opacity-60">Risk Level</p>
+<p class="text-sm font-bold text-secondary-fixed-dim">Medium</p>
+</div>
+<div>
+<p class="text-[9px] uppercase tracking-widest font-bold opacity-60">Capacity</p>
+<p class="text-sm font-bold text-white">Limited (82%)</p>
+</div>
+<div>
+<p class="text-[9px] uppercase tracking-widest font-bold opacity-60">Material</p>
+<p class="text-sm font-bold text-white">Available</p>
+</div>
+<div>
+<p class="text-[9px] uppercase tracking-widest font-bold opacity-60">Logistics</p>
+<p class="text-sm font-bold text-error">Delayed (North Route)</p>
+</div>
+<div>
+<p class="text-[9px] uppercase tracking-widest font-bold opacity-60">Est. Arrival</p>
+<p class="text-sm font-bold text-white">Nov 18, 2026</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Items Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Vehicle / Model</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">SKU</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Qty</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Allocated Date</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant text-right">Unit Price</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant text-right">Subtotal</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-10 rounded bg-surface-container-high overflow-hidden">
+<img alt="Toyota Fortuner" data-alt="front profile of a modern white SUV parked on a clean asphalt road with mountain range in the distance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXuc5IsbVZrpRPNZ6ONLc5bQTpVSdvuW5NzJ-da_g5pRSHNcfnuMA8DIoKpTgy_foFW-z6dz9AvLwzBUCAcn43JRUuuvsyTVnj5MTLa9NuBLWQgQsdEqaWYGsprKCoR2DC5S-jABZBtXd17ndYFMbW1SGG4R-TDUxvl2O56IG4t2eT9CPdxD-0DxQwKgpBxSgPWmkx8Mge1kdF_a_zRCmA4R93GTu0W1J8laDoCXA2jm7rb2hsKIOxzI5wZvrhDiDbBKcRs75qxX4"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Toyota Fortuner Legender</p>
+<p class="text-[10px] text-on-surface-variant">Pearl White / 4x4 Automatic</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-xs text-on-surface">TF-LG-2026-W</td>
+<td class="px-6 py-5 text-xs font-bold">02</td>
+<td class="px-6 py-5 text-xs text-on-surface">Oct 28, 2026</td>
+<td class="px-6 py-5 text-xs text-on-surface text-right">$58,000.00</td>
+<td class="px-6 py-5 text-xs font-bold text-primary text-right">$116,000.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-10 rounded bg-surface-container-high overflow-hidden">
+<img alt="Mahindra Scorpio-N" data-alt="side view of a black heavy duty off-road SUV in a minimalist studio environment with high-contrast shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARmAulRuyDFv27igEja5rQNCrqiXQwft_t5413Wytu4hsFBfRGheyi__mKDaFWf6Oplz4CPDuGF-QsRb3t9TOVFRjHR7ZGhP1tBmF2fkswQ19Ucvafj-v0VA-VLgBkuhzhSxr8ItYZV7i63wxj1xy3tDI2QZUxP2IbgJAugWJl_JHfVYTlVoTcYZAhjtxr8AUtcL3Rem2LYxyMGao2sUFUNV-6F08kp_1-aDIRkhNBl8mQhmPJrVr1JwkHv2lNx_3z3uh__56NFNA"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Mahindra Scorpio-N Z8L</p>
+<p class="text-[10px] text-on-surface-variant">Deep Black / Diesel AT</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-xs text-on-surface">MH-SC-Z8L-BK</td>
+<td class="px-6 py-5 text-xs font-bold">02</td>
+<td class="px-6 py-5 text-xs text-on-surface">Nov 05, 2026</td>
+<td class="px-6 py-5 text-xs text-on-surface text-right">$38,500.00</td>
+<td class="px-6 py-5 text-xs font-bold text-primary text-right">$77,000.00</td>
+</tr>
+</tbody>
+</table>
+<div class="p-6 bg-surface-container-low flex justify-end">
+<div class="w-64 space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant font-medium">Subtotal</span>
+<span class="text-on-surface font-bold">$193,000.00</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant font-medium">Tax (9.5%)</span>
+<span class="text-on-surface font-bold">$18,335.00</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant font-medium">Delivery Handling</span>
+<span class="text-on-surface font-bold">$3,165.00</span>
+</div>
+<div class="flex justify-between pt-4 border-t border-outline-variant/20">
+<span class="text-sm font-black uppercase tracking-widest text-primary">Grand Total</span>
+<span class="text-lg font-black text-primary">$214,500.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Discussion Hub & Questions Panel -->
+<div class="grid grid-cols-3 gap-6">
+<div class="col-span-2 space-y-6">
+<h3 class="text-xs font-black uppercase tracking-widest text-on-surface-variant">Communication Thread</h3>
+<div class="space-y-4">
+<!-- Message: Dealer -->
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex-shrink-0 flex items-center justify-center text-[10px] font-bold">SJ</div>
+<div class="bg-surface-container-highest p-4 rounded-xl rounded-tl-none space-y-1">
+<div class="flex justify-between gap-8">
+<p class="text-[10px] font-black text-secondary uppercase">Sarah Jenkins (Dealer)</p>
+<p class="text-[9px] text-on-surface-variant">10:15 AM</p>
+</div>
+<p class="text-sm text-on-surface">Can we expedite the delivery for the Toyota Fortuner units? The client is requesting a delivery before Oct 25th.</p>
+</div>
+</div>
+<!-- Message: Admin -->
+<div class="flex items-start gap-4 flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-[10px] font-bold text-white">AD</div>
+<div class="bg-primary text-on-primary p-4 rounded-xl rounded-tr-none space-y-1 text-right">
+<div class="flex justify-between gap-8 flex-row-reverse">
+<p class="text-[10px] font-black uppercase">System Admin</p>
+<p class="text-[9px] opacity-60">11:30 AM</p>
+</div>
+<p class="text-sm">We are checking with the logistics partner in the Northern route. Feasibility report suggests a slight delay due to route maintenance.</p>
+</div>
+</div>
+<div class="relative">
+<textarea class="w-full bg-surface-container-highest border-none rounded-xl p-4 text-sm focus:ring-1 focus:ring-secondary/30 transition-all placeholder:text-on-surface-variant/50 min-h-[80px]" placeholder="Type your message or internal note..."></textarea>
+<button class="absolute bottom-4 right-4 text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Admin Decision Hub -->
+<div class="col-span-1 space-y-6">
+<h3 class="text-xs font-black uppercase tracking-widest text-on-surface-variant">Decision Engine</h3>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm space-y-6">
+<div class="space-y-3">
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant/10 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<input class="w-4 h-4 text-primary focus:ring-primary" name="decision" type="radio"/>
+<span class="text-xs font-bold text-on-surface-variant group-hover:text-primary transition-colors">Approve Order</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant/10 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<input class="w-4 h-4 text-primary focus:ring-primary" name="decision" type="radio"/>
+<span class="text-xs font-bold text-on-surface-variant group-hover:text-primary transition-colors">Conditional Approval</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant/10 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<input class="w-4 h-4 text-primary focus:ring-primary" name="decision" type="radio"/>
+<span class="text-xs font-bold text-on-surface-variant group-hover:text-primary transition-colors">Place on Hold</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-error/10 bg-error-container/5 hover:bg-error-container/10 transition-colors cursor-pointer group">
+<input class="w-4 h-4 text-error focus:ring-error" name="decision" type="radio"/>
+<span class="text-xs font-bold text-error">Reject Order</span>
+</label>
+</div>
+<div class="space-y-2">
+<p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Admin Remarks</p>
+<textarea class="w-full bg-surface-container-highest border border-error/30 rounded-lg p-3 text-xs focus:ring-1 focus:ring-error transition-all placeholder:text-on-surface-variant/50 min-h-[100px]" placeholder="Required for rejections or conditions..."></textarea>
+<p class="text-[9px] text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">error</span>
+                                        Remark must be at least 15 characters for rejection.
+                                    </p>
+</div>
+<button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-lg text-xs font-bold uppercase tracking-widest shadow-xl shadow-primary/20 hover:scale-[0.98] transition-transform">
+                                    Submit Final Decision
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

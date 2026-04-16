@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Placement | ANAYA WAMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#262f36",
+                        "outline-variant": "#c4c6ce",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#7e97ba",
+                        "secondary-fixed": "#d0e4ff",
+                        "inverse-primary": "#afc8ee",
+                        "secondary-fixed-dim": "#9ccaff",
+                        "tertiary-fixed": "#dae3ed",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#476080",
+                        "secondary-container": "#8cc2fe",
+                        "tertiary": "#111a21",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed-variant": "#3f4850",
+                        "on-primary-fixed": "#001c38",
+                        "primary": "#001a34",
+                        "outline": "#74777e",
+                        "tertiary-fixed-dim": "#bec7d1",
+                        "on-secondary-container": "#015084",
+                        "primary-container": "#142f4d",
+                        "on-tertiary-container": "#8d96a0",
+                        "on-surface": "#191c1d",
+                        "secondary": "#236297",
+                        "background": "#f8f9fa",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container": "#edeeef",
+                        "error": "#ba1a1a",
+                        "on-background": "#191c1d",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed": "#141d24",
+                        "on-surface-variant": "#43474d",
+                        "primary-fixed": "#d3e4ff",
+                        "on-secondary-fixed": "#001d35",
+                        "on-error": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed-variant": "#2f4867",
+                        "on-secondary-fixed-variant": "#00497b",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "primary-fixed-dim": "#afc8ee",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-header { backdrop-filter: blur(20px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-[#f8f9fa] dark:bg-[#001a34] font-['Inter'] tracking-tight flex justify-between items-center w-full px-8 h-16 fixed top-0 z-50">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#001a34] dark:text-white">ANAYA WAMS</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#43474d] dark:text-[#c4c6ce] hover:text-[#001a34] dark:hover:text-white transition-colors text-sm font-medium uppercase tracking-wider" href="#">Dashboard</a>
+<a class="text-[#001a34] dark:text-white border-b-2 border-[#142f4d] dark:border-[#8cc2fe] pb-1 text-sm font-medium uppercase tracking-wider" href="#">Inventory</a>
+<a class="text-[#43474d] dark:text-[#c4c6ce] hover:text-[#001a34] dark:hover:text-white transition-colors text-sm font-medium uppercase tracking-wider" href="#">Orders</a>
+<a class="text-[#43474d] dark:text-[#c4c6ce] hover:text-[#001a34] dark:hover:text-white transition-colors text-sm font-medium uppercase tracking-wider" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-highest border-none rounded-lg pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-1 focus:ring-secondary transition-all" placeholder="Global search..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="flex items-center gap-3 ml-2 pl-4 border-l border-outline-variant/15">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-primary">Elite Motors</p>
+<p class="text-[10px] text-on-surface-variant">#8821</p>
+</div>
+<img alt="Dealer Profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant/20" data-alt="professional portrait of a car dealership manager in a modern office setting, clean lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu6wIinX8N0wu5PTRcb6UPqXb-WAYWmuHeQvV166c9atS2Y8bkTE8h8mO0moJUruGfN6rhHsrbLVVfNnshNfZdWWgpaSBttAgq5d5e7c4nDx3FmX5mAoOmcMPfgIpQJN6MFY6yNlLnDrXjFeuR0k_uMpfnXb2Wg28mJ5pLzXmR2g49l0HPm_NT7n5CiV8TWwBT9sB7xJAIJNYpygeTxWoqfV3XcL7sTsSJ4dvfvo977PBMsNeDkw4Ib0J3wY4GiMM0Uu3oMPnYFF8"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="mt-16 flex-1 flex flex-col md:flex-row h-[calc(100vh-64px)] overflow-hidden">
+<!-- Left Column: Catalog Selection -->
+<section class="w-full md:w-[420px] lg:w-[480px] bg-surface flex flex-col border-r border-outline-variant/15">
+<div class="p-6 pb-4">
+<h2 class="text-xs font-bold uppercase tracking-[0.15em] text-on-surface-variant mb-4">Product Catalog</h2>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">filter_list</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="Search by model or SKU..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-6 pb-6 space-y-3 no-scrollbar">
+<!-- Product Card 1 -->
+<div class="p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/10 hover:border-secondary-container/50 transition-all group">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-bold text-primary text-sm leading-tight">ANAYA Sedan S1</h3>
+<p class="text-[11px] text-on-surface-variant mt-0.5">1.5L Petrol AT | SKU: CAR-S1-AT</p>
+</div>
+<span class="text-[11px] font-bold text-secondary bg-secondary-fixed/30 px-2 py-0.5 rounded">Stock: 18</span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<span class="text-base font-black text-primary">₹ 1,450,000</span>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-1.5 rounded-lg text-xs font-semibold hover:bg-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                            Add
+                        </button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/10 hover:border-secondary-container/50 transition-all group">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-bold text-primary text-sm leading-tight">ANAYA SUV X2</h3>
+<p class="text-[11px] text-on-surface-variant mt-0.5">2.0L Diesel AT | SKU: CAR-X2-AT</p>
+</div>
+<span class="text-[11px] font-bold text-secondary bg-secondary-fixed/30 px-2 py-0.5 rounded">Stock: 11</span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<span class="text-base font-black text-primary">₹ 2,190,000</span>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-1.5 rounded-lg text-xs font-semibold hover:bg-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                            Add
+                        </button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/10 hover:border-secondary-container/50 transition-all group border-secondary/30 ring-1 ring-secondary/10">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-bold text-primary text-sm leading-tight">ANAYA Hatch H1</h3>
+<p class="text-[11px] text-on-surface-variant mt-0.5">1.2L Petrol MT | SKU: CAR-H1-MT</p>
+</div>
+<span class="text-[11px] font-bold text-secondary bg-secondary-fixed/30 px-2 py-0.5 rounded">Stock: 26</span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<span class="text-base font-black text-primary">₹ 980,000</span>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-1.5 rounded-lg text-xs font-semibold hover:bg-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+                            Added
+                        </button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/10 hover:border-secondary-container/50 transition-all group">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-bold text-primary text-sm leading-tight">ANAYA Pickup P3</h3>
+<p class="text-[11px] text-on-surface-variant mt-0.5">2.2L Diesel MT | SKU: CAR-P3-MT</p>
+</div>
+<span class="text-[11px] font-bold text-secondary bg-secondary-fixed/30 px-2 py-0.5 rounded">Stock: 9</span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<span class="text-base font-black text-primary">₹ 1,890,000</span>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-1.5 rounded-lg text-xs font-semibold hover:bg-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                            Add
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Order Details -->
+<section class="flex-1 bg-surface-container-low flex flex-col overflow-hidden">
+<div class="p-8 flex-1 overflow-y-auto no-scrollbar">
+<!-- Order Items Table -->
+<div class="mb-8">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-extrabold text-primary tracking-tight">Order Configuration</h2>
+<span class="text-xs font-medium text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full">3 Items Selected</span>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0px_12px_32px_rgba(25,28,29,0.04)]">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="bg-primary text-on-primary">
+<th class="px-6 py-4 font-bold text-[11px] uppercase tracking-wider">Product</th>
+<th class="px-4 py-4 font-bold text-[11px] uppercase tracking-wider w-24">Qty</th>
+<th class="px-4 py-4 font-bold text-[11px] uppercase tracking-wider">Dates</th>
+<th class="px-4 py-4 font-bold text-[11px] uppercase tracking-wider">Note</th>
+<th class="px-4 py-4 font-bold text-[11px] uppercase tracking-wider text-right">Total</th>
+<th class="px-6 py-4 w-12"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr>
+<td class="px-6 py-5">
+<p class="font-bold text-primary">ANAYA Sedan S1</p>
+<p class="text-[10px] text-on-surface-variant">CAR-S1-AT</p>
+</td>
+<td class="px-4 py-5">
+<input class="w-16 bg-surface-container-high border-none rounded-lg py-1 text-center font-bold focus:ring-1 focus:ring-secondary" type="number" value="2"/>
+</td>
+<td class="px-4 py-5">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-[11px]">
+<span class="text-on-surface-variant w-8">Req:</span>
+<span class="font-medium">Oct 24, 2023</span>
+</div>
+<div class="flex items-center gap-2 text-[11px]">
+<span class="text-on-surface-variant w-8">Exp:</span>
+<span class="font-medium text-secondary">Oct 28, 2023</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-5">
+<input class="bg-transparent border-b border-outline-variant/30 focus:border-secondary transition-colors text-xs w-full py-1" placeholder="Add note..." type="text"/>
+</td>
+<td class="px-4 py-5 text-right font-black text-primary">
+                                        ₹ 2,900,000
+                                    </td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30">
+<td class="px-6 py-5">
+<p class="font-bold text-primary">ANAYA Hatch H1</p>
+<p class="text-[10px] text-on-surface-variant">CAR-H1-MT</p>
+</td>
+<td class="px-4 py-5">
+<input class="w-16 bg-surface-container-high border-none rounded-lg py-1 text-center font-bold focus:ring-1 focus:ring-secondary" type="number" value="1"/>
+</td>
+<td class="px-4 py-5">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-[11px]">
+<span class="text-on-surface-variant w-8">Req:</span>
+<span class="font-medium">Oct 25, 2023</span>
+</div>
+<div class="flex items-center gap-2 text-[11px]">
+<span class="text-on-surface-variant w-8">Exp:</span>
+<span class="font-medium text-secondary">Oct 30, 2023</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-5">
+<input class="bg-transparent border-b border-outline-variant/30 focus:border-secondary transition-colors text-xs w-full py-1" type="text" value="Rush delivery"/>
+</td>
+<td class="px-4 py-5 text-right font-black text-primary">
+                                        ₹ 980,000
+                                    </td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Dealer & Delivery Form -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center gap-4 mb-2">
+<span class="material-symbols-outlined text-secondary" data-icon="assignment">assignment</span>
+<h2 class="text-sm font-bold uppercase tracking-widest text-primary">Logistics &amp; Dealer Identity</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase ml-1">Dealer Name</label>
+<input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-2.5 text-sm font-medium" readonly="" type="text" value="Elite Motors Pvt Ltd"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase ml-1">Dealer Code</label>
+<input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-2.5 text-sm font-medium" readonly="" type="text" value="EM-PN-8821"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase ml-1">Contact Person</label>
+<input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-secondary/20" placeholder="Enter name" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase ml-1">GST Number</label>
+<input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-2.5 text-sm" type="text" value="27AAACE1234F1Z5"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase ml-1">Shipping Address</label>
+<textarea class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-secondary/20 resize-none" rows="2">Plot 45, Sector 12, Industrial Area, Pune, Maharashtra - 411014</textarea>
+</div>
+</div>
+<!-- Order Summary Card -->
+<div class="bg-primary-container text-on-primary rounded-3xl p-6 flex flex-col shadow-xl">
+<h3 class="text-[11px] font-black uppercase tracking-[0.2em] mb-6 opacity-70">Order Summary</h3>
+<div class="space-y-4 flex-1">
+<div class="flex justify-between items-center text-sm">
+<span class="opacity-80">Subtotal</span>
+<span class="font-bold">₹ 3,880,000</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="opacity-80">Tax (GST 18%)</span>
+<span class="font-bold">₹ 698,400</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="opacity-80">Delivery Handling</span>
+<span class="font-bold">₹ 12,500</span>
+</div>
+<div class="pt-4 mt-4 border-t border-white/10 flex justify-between items-end">
+<div>
+<p class="text-[10px] font-bold uppercase opacity-60 mb-1">Grand Total</p>
+<p class="text-2xl font-black tracking-tight">₹ 4,590,900</p>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded text-[10px] font-black mb-1">INR</div>
+</div>
+</div>
+<button class="w-full mt-8 bg-secondary-container text-on-secondary-container py-4 rounded-xl font-black uppercase tracking-widest text-sm hover:bg-secondary-fixed transition-all active:scale-[0.98] shadow-lg shadow-black/20">
+                            Place Order
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- SideNavBar (Hidden on desktop as per TopNavBar preference, but structured here for mobile logic) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-[#001a34]/80 backdrop-blur-xl border-t border-outline-variant/15 px-6 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span class="text-[10px] font-bold uppercase">Catalog</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="text-[10px] font-bold uppercase">Orders</span>
+</button>
+<div class="relative -top-6">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="text-[10px] font-bold uppercase">Analytics</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-bold uppercase">Settings</span>
+</button>
+</div>
+</body></html>

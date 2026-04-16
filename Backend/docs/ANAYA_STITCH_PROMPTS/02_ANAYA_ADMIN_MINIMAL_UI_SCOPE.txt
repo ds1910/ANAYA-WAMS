@@ -1,0 +1,121 @@
+ROLE
+You are a frontend UI generator.
+
+PROJECT
+Brand name: ANAYA
+System: WAMS
+
+GOAL
+Generate one Admin Order Review page only.
+Admin must review dealer-submitted order details, view feasibility report along with the order, and view order-linked questions on the same page.
+
+CURRENT FRONTEND ALIGNMENT (IMPORTANT)
+Build this admin page in the same style and layout language as the current frontend dealer page:
+- Sticky compact top header
+- Two-column desktop layout
+- Left panel for searchable list/inbox
+- Right workspace for detailed review
+- Card-based sections with validation feedback and summary blocks
+- Responsive behavior for tablet/mobile (single-column stack)
+
+ORDER PRODUCT TYPE (MANDATORY)
+Use this standard WAMS product type for all reviewed orders:
+- FINISHED_CAR
+
+USE CURRENT CATALOG MODELS FOR SAMPLE ORDER ITEMS
+- Toyota Fortuner Legender | SKU: TYT-FRT-LGD-26 | Unit Price: 4865000
+- Hyundai Creta SX(O) Turbo | SKU: HYU-CRT-SXO-26 | Unit Price: 2050000
+- Mahindra Scorpio-N Z8L | SKU: MHD-SCN-Z8L-26 | Unit Price: 2730000
+- Tata Nexon EV Empowered+ | SKU: TTA-NXN-EV-26 | Unit Price: 1985000
+- Kia Seltos GTX+ | SKU: KIA-SLT-GTX-26 | Unit Price: 2240000
+- Maruti Suzuki Grand Vitara Alpha+ | SKU: MSZ-GVT-ALP-26 | Unit Price: 2110000
+
+USE SAMPLE ORDER REFERENCES
+- ANAYA-7024181
+- ANAYA-7024182
+- ANAYA-7024183
+
+ORDER INPUT SHAPE TO DISPLAY (MUST MATCH CURRENT DEALER FLOW)
+Assume incoming order objects use this shape:
+- productType
+- orderReference
+- dealerDetails (dealerName, dealerCode, contactPerson, phone, email, gstNumber, deliveryAddress)
+- items[] (sku, productName, brand, segment, fuelType, transmission, engine, mileage, seating, quantity, requiredDate, expectedDate, unitPrice, note)
+- totals (subtotal, tax, deliveryHandling, grandTotal)
+- marketSnapshot (sortBy, segmentFilter, catalogLastUpdatedAt)
+- orderNote
+- placedAt
+
+SINGLE PAGE SECTIONS
+1) Order Inbox (Left Panel)
+- Search input (orderReference, dealerName, dealerCode)
+- Status filter (Pending Review, In Review, Approved, Hold, Rejected)
+- Order list/table with: orderReference, dealerName, submittedAt, itemCount, grandTotal, status
+- Select one order to load details in right workspace
+
+2) Selected Order Details (Right Workspace - Top)
+- Order header: orderReference, placedAt, productType, currentStatus
+- Dealer details card
+- Items table/card list showing: productName, SKU, quantity, requiredDate, expectedDate, unitPrice, lineTotal, note
+- Totals block: subtotal, tax, deliveryHandling, grandTotal
+- Dealer order note
+
+3) Feasibility Report (Along With Order)
+- Feasibility status: Feasible | Partially Feasible | Not Feasible
+- Capacity check: Available | Limited | Not Available
+- Material check: Available | Limited | Blocked
+- Logistics check: Ready | Delayed | Blocked
+- Risk level: Low | Medium | High
+- Estimated fulfillment date
+- Recommendation / feasibility remarks
+
+4) Questions Panel (Along With Order)
+- Show all questions linked to selected order
+- Fields per question: questionId, askedBy, questionText, createdAt, status, answerText
+- askedBy values: Dealer | Supplier | Admin
+- status values: Open | Answered | Closed
+- Status filter for questions
+- Inline answer input for open questions
+
+5) Admin Decision and Submit
+- Decision options: Approve | Approve With Conditions | Hold | Reject
+- Admin remark textarea
+- Optional condition notes when decision is Approve With Conditions
+- Primary button: Submit Decision
+
+6) Feedback UX
+- Validation checklist panel when inputs are invalid
+- Success feedback banner after submit
+- Confirmation modal on submit with message:
+  "Decision is submitted and you will get update soon."
+
+VALIDATION RULES
+- Admin must select one order before submitting decision.
+- Feasibility status is required.
+- Admin remark is required for every decision.
+- If decision is Hold or Reject, admin remark must be at least 15 characters.
+- If any question is marked Answered, answerText cannot be empty.
+
+SUBMIT PAYLOAD REQUIREMENT
+Use a payload with:
+- orderReference
+- productType: "FINISHED_CAR"
+- adminDecision ("APPROVED" | "APPROVED_WITH_CONDITIONS" | "HOLD" | "REJECTED")
+- adminRemark
+- conditionNotes
+- feasibilityReport object (status, riskLevel, capacityCheck, materialCheck, logisticsCheck, estimatedFulfillmentDate, recommendation)
+- questionUpdates array (questionId, status, answerText)
+- reviewedBy
+- reviewedAt
+
+UI CONSTRAINTS
+- One page only.
+- Minimal but production-like enterprise UI.
+- No auth pages.
+- No dealer placement flow here.
+- No supplier module page.
+- No multi-step wizard.
+- No extra modules outside this single admin review page.
+
+DELIVERABLE EXPECTATION
+Return only one responsive page UI structure and components for admin order review, including order details, feasibility report, questions, and decision submit flow.

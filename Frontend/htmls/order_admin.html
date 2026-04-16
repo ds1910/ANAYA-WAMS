@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ANAYA WAMS | Order Review Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c4c6ce",
+                        "secondary-container": "#8cc2fe",
+                        "primary-fixed-dim": "#afc8ee",
+                        "on-secondary-fixed-variant": "#00497b",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#d3e4ff",
+                        "on-surface-variant": "#43474d",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#8d96a0",
+                        "on-tertiary-fixed": "#141d24",
+                        "surface-container": "#edeeef",
+                        "error-container": "#ffdad6",
+                        "outline": "#74777e",
+                        "on-primary-fixed-variant": "#2f4867",
+                        "on-secondary-container": "#015084",
+                        "on-primary-container": "#7e97ba",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed": "#d0e4ff",
+                        "tertiary-fixed-dim": "#bec7d1",
+                        "tertiary-fixed": "#dae3ed",
+                        "primary": "#001a34",
+                        "surface-tint": "#476080",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-fixed": "#001c38",
+                        "secondary": "#236297",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#9ccaff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#afc8ee",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-surface": "#191c1d",
+                        "surface-bright": "#f8f9fa",
+                        "background": "#f8f9fa",
+                        "on-secondary-fixed": "#001d35",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#3f4850",
+                        "tertiary": "#111a21",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#262f36",
+                        "primary-container": "#142f4d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .architectural-gradient {
+            background: linear-gradient(135deg, #001a34 0%, #142f4d 100%);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar Implementation -->
+<header class="bg-[#f8f9fa] dark:bg-slate-900 docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-8 h-16 font-['Inter'] tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black tracking-tighter text-[#001a34] dark:text-white">ANAYA WAMS</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-[#43474d] dark:text-slate-400 font-medium hover:text-[#001a34] dark:hover:text-blue-300 transition-colors" href="#">Dashboard</a>
+<a class="text-[#001a34] dark:text-white font-bold border-b-2 border-[#001a34] dark:border-blue-400 pb-1" href="#">Orders</a>
+<a class="text-[#43474d] dark:text-slate-400 font-medium hover:text-[#001a34] dark:hover:text-blue-300 transition-colors" href="#">Inventory</a>
+<a class="text-[#43474d] dark:text-slate-400 font-medium hover:text-[#001a34] dark:hover:text-blue-300 transition-colors" href="#">Dealers</a>
+<a class="text-[#43474d] dark:text-slate-400 font-medium hover:text-[#001a34] dark:hover:text-blue-300 transition-colors" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container transition-colors rounded-full">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container transition-colors rounded-full">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="Admin Avatar" data-alt="Close up professional portrait of a business administrator with a clean corporate aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJBI9_ve5YuyB16jUAzwjAkp8J9qtQ3_ITRSNls2ow2-k8LzJ56qy-O2he6CJ7jrVfD8myfVR1MJdOynm_uJM5Dfdx6xNn2zOh5RM3MC1rKjKNwF8SudXgt4t8pN4rjsP7wWjuZV-l3s3AUIif9ENjuTaMo96-zqYu1mf-S1H1NohxTnl8GpgKULsfDSmS_8KOcMtmLq23uXLg4k0lppEHiUrI9z9NX8kre4jhcKtmtlrx1JTuiJDoMOrrCyVa0qscaeMalgUQeaM"/>
+</div>
+</div>
+</header>
+<main class="flex min-h-[calc(100vh-64px)] overflow-hidden">
+<!-- SideNavBar / Order Inbox Panel -->
+<aside class="w-96 bg-surface-container-low border-r border-outline-variant/15 flex flex-col h-[calc(100vh-64px)]">
+<div class="p-6 pb-2 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold text-[#142f4d] font-headline tracking-tight">Order Desk</h2>
+<span class="text-[10px] uppercase tracking-[0.1em] font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">24 New Orders</span>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-secondary transition-all" placeholder="Search orders..." type="text"/>
+</div>
+<div class="flex gap-2 p-1 bg-surface-container rounded-lg">
+<button class="flex-1 py-1 text-xs font-bold text-on-surface-variant bg-surface shadow-sm rounded-md transition-all">Pending</button>
+<button class="flex-1 py-1 text-xs font-semibold text-on-surface-variant hover:bg-surface-container-highest rounded-md transition-all">Approved</button>
+<button class="flex-1 py-1 text-xs font-semibold text-on-surface-variant hover:bg-surface-container-highest rounded-md transition-all">Rejected</button>
+<button class="flex-1 py-1 text-xs font-semibold text-on-surface-variant hover:bg-surface-container-highest rounded-md transition-all">All</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar">
+<!-- Active Order -->
+<div class="bg-white dark:bg-slate-800 text-[#001a34] dark:text-white rounded-lg shadow-sm p-4 border border-secondary-container/30 cursor-pointer scale-[0.98] transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-black tracking-widest text-primary uppercase">ANAYA-4406688</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 bg-error-container text-on-error-container rounded">URGENT</span>
+</div>
+<h3 class="text-sm font-bold truncate">Dinesh Auto Hub</h3>
+<div class="flex justify-between items-end mt-4">
+<div class="text-[10px] text-on-surface-variant flex flex-col">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Oct 24, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">inventory_2</span> 14 Items</span>
+</div>
+<span class="text-sm font-black text-primary">₹1,24,500.00</span>
+</div>
+</div>
+<!-- Inactive Orders -->
+<div class="bg-surface-container-lowest hover:bg-white transition-colors rounded-lg p-4 cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold tracking-widest text-on-surface-variant uppercase">ANAYA-4406692</span>
+</div>
+<h3 class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Coastal Marine Pvt Ltd</h3>
+<div class="flex justify-between items-end mt-4">
+<div class="text-[10px] text-on-surface-variant flex flex-col">
+<span class="flex items-center gap-1">Oct 24, 2023</span>
+<span class="flex items-center gap-1">08 Items</span>
+</div>
+<span class="text-sm font-bold text-on-surface">₹89,200.00</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest hover:bg-white transition-colors rounded-lg p-4 cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold tracking-widest text-on-surface-variant uppercase">ANAYA-4406701</span>
+</div>
+<h3 class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Precision Logistics Corp</h3>
+<div class="flex justify-between items-end mt-4">
+<div class="text-[10px] text-on-surface-variant flex flex-col">
+<span class="flex items-center gap-1">Oct 23, 2023</span>
+<span class="flex items-center gap-1">22 Items</span>
+</div>
+<span class="text-sm font-bold text-on-surface">₹2,45,670.00</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest hover:bg-white transition-colors rounded-lg p-4 cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold tracking-widest text-on-surface-variant uppercase">ANAYA-4406715</span>
+</div>
+<h3 class="text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Vikas Parts &amp; Service</h3>
+<div class="flex justify-between items-end mt-4">
+<div class="text-[10px] text-on-surface-variant flex flex-col">
+<span class="flex items-center gap-1">Oct 23, 2023</span>
+<span class="flex items-center gap-1">04 Items</span>
+</div>
+<span class="text-sm font-bold text-on-surface">₹12,400.00</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Workspace -->
+<div class="flex-1 overflow-y-auto relative pb-32">
+<!-- Header Section -->
+<div class="sticky top-0 bg-surface/80 backdrop-blur-md z-10 px-8 py-6 flex items-center justify-between border-b border-outline-variant/10">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h1 class="text-2xl font-black tracking-tighter text-primary">ANAYA-4406688</h1>
+<span class="px-3 py-1 bg-primary text-white text-[10px] font-bold rounded-full tracking-wide">PENDING REVIEW</span>
+</div>
+<p class="text-sm text-on-surface-variant font-medium">Submitted on Oct 24, 2023 • 14:32 PM • Priority: High</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg text-sm font-black tracking-wider hover:opacity-90 transition-all shadow-lg uppercase">
+<span class="material-symbols-outlined text-sm">assignment_turned_in</span> View Feasibility Report
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant/30 rounded-lg text-sm font-bold text-on-surface hover:bg-white transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm">picture_as_pdf</span> Export PDF
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-lg text-sm font-bold hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm">mail</span> Request Info
+                    </button>
+</div>
+</div>
+<div class="px-8 space-y-8 mt-8">
+<div class="grid grid-cols-12 gap-8">
+<!-- Dealer Details Card -->
+<div class="col-span-4 bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant/10">
+<h3 class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-6">Dealer Identity</h3>
+<div class="flex items-start gap-4">
+<img alt="Dealer Contact" class="w-14 h-14 rounded-full bg-surface-container" data-alt="Close up avatar of a professional Indian male dealer with short dark hair and a formal shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnfgk2zq9tbRyrIZL0DVPz1zde1e4rpDOkNqnXYYVRbtNvpCRvJVluPYL4SGAjIv8GHo88JoBh6Qlz5IBTgVG6Ss3HONt-E7mup9rYAbMGpCs72_MWPyu6r7RVuf98tJlw5bJuuTZIMu7DX6vs8xrp3pwM78R5SonjeyhGYxmJr8GmN5SXhUfpwaYkuo5UaP_DSUySh8VxQacxaPpXl7atUlfanLI_aVNYqt4hSRAGZlV6-8FGEhGH_51Lc2cV3Ag557eMVtFWGxk"/>
+<div class="space-y-1">
+<h4 class="text-base font-bold text-primary leading-none">Dinesh Auto Hub</h4>
+<p class="text-sm text-on-surface-variant">Code: #DAH-9920</p>
+<div class="pt-2">
+<p class="text-xs font-semibold text-on-surface">Dinesh Karthik</p>
+<p class="text-[11px] text-on-surface-variant">Senior Procurement Head</p>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-surface-container flex justify-between">
+<div>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">Region</p>
+<p class="text-xs font-bold">Maharashtra, IN</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase">Tier Status</p>
+<p class="text-xs font-bold text-secondary">Platinum Member</p>
+</div>
+</div>
+</div>
+<!-- Feasibility Intelligence Section -->
+<div class="col-span-8 bg-surface-container-low rounded-xl p-6 border border-outline-variant/15">
+<h3 class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-6">Feasibility Intelligence</h3>
+<div class="grid grid-cols-5 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-lg flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-secondary text-xl">analytics</span>
+<div>
+<p class="text-[9px] font-black text-on-surface-variant uppercase mb-1">Status</p>
+<p class="text-xs font-bold text-primary">Partial</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-error text-xl">warning</span>
+<div>
+<p class="text-[9px] font-black text-on-surface-variant uppercase mb-1">Risk</p>
+<p class="text-xs font-bold text-error">Medium</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-primary text-xl">precision_manufacturing</span>
+<div>
+<p class="text-[9px] font-black text-on-surface-variant uppercase mb-1">Capacity</p>
+<p class="text-xs font-bold text-primary">82%</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-[#2d6a4f] text-xl">check_circle</span>
+<div>
+<p class="text-[9px] font-black text-on-surface-variant uppercase mb-1">Material</p>
+<p class="text-xs font-bold text-[#2d6a4f]">Ready</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-[#b08968] text-xl">local_shipping</span>
+<div>
+<p class="text-[9px] font-black text-on-surface-variant uppercase mb-1">Logistics</p>
+<p class="text-xs font-bold text-[#b08968]">Delayed</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Manifest Table -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/10">
+<div class="px-6 py-4 bg-surface-container-low flex justify-between items-center">
+<h3 class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Order Manifest</h3>
+<span class="text-[10px] font-bold text-on-surface-variant">14 ENTRIES</span>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-container">
+<th class="px-6 py-4 text-[10px] font-black text-on-surface-variant uppercase tracking-wider">Vehicle/Model</th>
+<th class="px-6 py-4 text-[10px] font-black text-on-surface-variant uppercase tracking-wider">SKU Code</th>
+<th class="px-6 py-4 text-[10px] font-black text-on-surface-variant uppercase tracking-wider">QTY</th>
+<th class="px-6 py-4 text-[10px] font-black text-on-surface-variant uppercase tracking-wider">Allocated Date</th>
+<th class="px-6 py-4 text-right text-[10px] font-black text-on-surface-variant uppercase tracking-wider">Unit Price</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-10 bg-surface-container rounded-md overflow-hidden flex-shrink-0">
+<img alt="Vehicle Thumbnail" class="w-full h-full object-cover" data-alt="Sleek side view of a modern luxury SUV in silver metallic finish against a minimalist white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY9gMIudyvFZ64iHMDxXfvVFCqhZc5KAvvFuQRnjo8n13HLSQ_nV_bQFfxCZjmbwOtF8-qhrag6ChQHI31GdxR7we3SwjeUHz8wEF4dXEMFM6Qn2CaKWjfFqnZxSvr2mRDYiPHOIRF6_3fj6J6svjUCt41mTgHlXZWuh1HZjuhrgYNHSNf6TT2Q37C7ACZjL28QuxasX3vHl5HwlBXnJhtcomUCmzqTcqZv6qIYSYr6h7wxTe_t6I8mHfRuncqsC2_6zTnSCDBBB0"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">ANAYA X-Titan 500</p>
+<p class="text-[11px] text-on-surface-variant">Series 7 • Electric Drive</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-on-surface-variant">XTN-500-SLVR-24</td>
+<td class="px-6 py-4 text-sm font-bold">02</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant font-medium">Nov 12, 2023</td>
+<td class="px-6 py-4 text-right text-sm font-bold">₹42,500.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-10 bg-surface-container rounded-md overflow-hidden flex-shrink-0">
+<img alt="Vehicle Thumbnail" class="w-full h-full object-cover" data-alt="Close up shot of a high-performance engine part with metallic textures and professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3SXjkoqNeGE6jO02GpRxFaIoCEH1bc1IdPwxtNHUhUlQsepXxpUaklB9c9LL5dyp6qkeLAks6w80su95Cmv6Bedy8zqj7SUQtsDhgu20HMmlmWNOjXrSvXLzxhQXKz5llPppwNgrLlzxZnwgdcXa48aMUv3xRwMD3eut5t5u0lMdkpQnixTQyysNIih_B69KZ1dxq7atKQx1lyJfnyAhrtQrbhs3nmBGL7wUr-3018Ymsc-3hNFtlhf8iHrH4dP73IYQq4r3fKQo"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Titan Pro Battery Pack</p>
+<p class="text-[11px] text-on-surface-variant">120kWh • High Output</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-on-surface-variant">BATT-120-XTP</td>
+<td class="px-6 py-4 text-sm font-bold">12</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant font-medium">Nov 18, 2023</td>
+<td class="px-6 py-4 text-right text-sm font-bold">₹3,300.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Financial Summary -->
+<div class="grid grid-cols-12 gap-8 pb-12">
+<div class="col-span-12 md:col-span-6 lg:col-span-5 col-start-1 md:col-start-7 lg:col-start-8 bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant/10">
+<h3 class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant mb-6">Financial Summary</h3>
+<div class="space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Subtotal</span>
+<span class="font-bold text-primary">₹1,12,600.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Tax (GST 12%)</span>
+<span class="font-bold text-primary">₹11,900.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Delivery &amp; Handling</span>
+<span class="font-bold text-primary">₹0.00</span>
+</div>
+<div class="h-px bg-surface-container my-4"></div>
+<div class="flex justify-between items-end">
+<span class="text-[10px] font-black uppercase text-on-surface-variant mb-1">Grand Total</span>
+<span class="text-3xl font-black text-primary leading-none">₹1,24,500.00</span>
+</div>
+</div>
+<div class="mt-6 p-4 bg-secondary-fixed/30 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">info</span>
+<p class="text-[11px] font-medium text-on-secondary-fixed-variant leading-tight">Prices include seasonal dealer incentive discount applied at checkout.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Decision Engine - Bottom Sticky Bar -->
+<div class="fixed bottom-0 right-0 left-96 bg-white/95 backdrop-blur-xl border-t border-outline-variant/15 p-6 z-50">
+<div class="max-w-6xl mx-auto flex items-center gap-8">
+<div class="flex gap-8 items-center">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 border-2 border-outline-variant text-primary focus:ring-primary focus:ring-offset-2 transition-all cursor-pointer" name="decision" type="radio" value="approve"/>
+<span class="text-xs font-black text-on-surface-variant group-hover:text-primary uppercase tracking-[0.15em]">Approve</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 border-2 border-outline-variant text-error focus:ring-error focus:ring-offset-2 transition-all cursor-pointer" name="decision" type="radio" value="reject"/>
+<span class="text-xs font-black text-on-surface-variant group-hover:text-error uppercase tracking-[0.15em]">Reject</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 border-2 border-outline-variant text-secondary focus:ring-secondary focus:ring-offset-2 transition-all cursor-pointer" name="decision" type="radio" value="hold"/>
+<span class="text-xs font-black text-on-surface-variant group-hover:text-secondary uppercase tracking-[0.15em]">Hold</span>
+</label>
+</div>
+<div class="flex-1 relative">
+<textarea class="w-full bg-surface-container-highest border-none rounded-lg py-3 px-4 text-sm focus:ring-2 focus:ring-secondary resize-none" placeholder="Add decision remarks here..." rows="1"></textarea>
+</div>
+<button class="architectural-gradient text-white px-10 h-12 rounded-lg font-black text-xs tracking-[0.15em] shadow-xl hover:shadow-primary/20 transition-all uppercase whitespace-nowrap">
+                        Submit Decision
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

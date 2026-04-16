@@ -1,0 +1,68 @@
+ROLE
+You are a frontend UI generator.
+
+PROJECT
+Brand name: ANAYA
+System: WAMS
+
+GOAL
+Generate one minimal Dealer Order Placement page only.
+Dealer must complete the full order flow on one screen by selecting products from a catalog and submitting order details.
+
+PRODUCT TYPE (MANDATORY)
+Use this standard WAMS sellable product type:
+- Finished Cars (Dealer Inventory Vehicles)
+
+Use these sample catalog products:
+- ANAYA Sedan S1 1.5L Petrol AT | SKU: CAR-S1-AT | Unit Price: 1450000 | Stock: 18
+- ANAYA SUV X2 2.0L Diesel AT | SKU: CAR-X2-AT | Unit Price: 2190000 | Stock: 11
+- ANAYA Hatch H1 1.2L Petrol MT | SKU: CAR-H1-MT | Unit Price: 980000 | Stock: 26
+- ANAYA Pickup P3 2.2L Diesel MT | SKU: CAR-P3-MT | Unit Price: 1890000 | Stock: 9
+
+SINGLE PAGE SECTIONS
+1) Catalog Selection
+- Search box (model or SKU)
+- Product table/cards with model, SKU, unit price, available stock, and Add action
+
+2) Selected Order Items
+- Line items with product, quantity requested, required delivery date, expected delivery date, and line note
+- Edit quantity and remove item
+- Auto line total and order subtotal
+
+3) Dealer and Delivery Details
+- Dealer name
+- Dealer code
+- Contact person
+- Phone
+- Email
+- GST number
+- Delivery address
+- Order note
+
+4) Order Summary and Submit
+- Show subtotal, tax placeholder, and grand total
+- Primary button: Place Order
+
+VALIDATION RULES
+- Required fields cannot be empty.
+- Quantity must be integer > 0 and must not exceed available stock.
+- Expected delivery date must be on or after required delivery date.
+- At least one product must be selected.
+
+SUBMIT PAYLOAD REQUIREMENT
+Use a payload with:
+- productType: "FINISHED_CAR"
+- dealerDetails object
+- items array (sku, productName, quantity, requiredDate, expectedDate, unitPrice, note)
+- totals object (subtotal, tax, grandTotal)
+- orderNote
+
+UI CONSTRAINTS
+- Minimal UI only.
+- No auth pages.
+- No admin or supplier modules.
+- No multi-step wizard.
+- No extra features outside this single page.
+
+DELIVERABLE EXPECTATION
+Return only one responsive page UI structure and components for dealer order placement.
